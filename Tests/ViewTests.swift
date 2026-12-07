@@ -194,17 +194,25 @@ struct UsageDetailViewHeaderTests {
         AppState(keychain: KeychainService(serviceName: "com.claudebar.test.usagedetail"))
     }
 
-    @Test func showsOrgNameFromProfileInHeader() throws {
+    @Test func headerShowsAccountNotOrgName() throws {
         let state = makeState()
         state.organizationDetails = OrganizationDetails(uuid: "org-1", name: "Acme", rateLimitTier: nil)
+        state.accounts = [
+            Account(id: "u1", label: "a@x.com",
+                    credentials: OAuthCredentials(accessToken: "a", refreshToken: "b",
+                                                  expiresAt: Date().addingTimeInterval(3600))),
+        ]
+        state.activeID = "u1"
         let inspected = try UsageDetailView(state: state).inspect()
-        _ = try inspected.find(text: "Acme")
+        _ = try inspected.find(text: "a@x.com")
+        #expect(throws: (any Error).self) { try inspected.find(text: "Acme") }
     }
 
-    @Test func fallsBackToTitleWithoutProfile() throws {
+    @Test func headerTitleDoesNotUseLegacyName() throws {
         let state = makeState()
         let inspected = try UsageDetailView(state: state).inspect()
-        _ = try inspected.find(text: "Claude Usage")
+        _ = try inspected.find(text: "Usage")
+        #expect(throws: (any Error).self) { try inspected.find(text: "Claude Usage") }
     }
 
     @Test func headerShowsSwitcherWithMultipleAccounts() throws {
