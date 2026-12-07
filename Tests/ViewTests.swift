@@ -211,7 +211,7 @@ struct UsageDetailViewHeaderTests {
     @Test func headerTitleDoesNotUseLegacyName() throws {
         let state = makeState()
         let inspected = try UsageDetailView(state: state).inspect()
-        _ = try inspected.find(text: "Usage")
+        _ = try inspected.find(ViewType.Menu.self)
         #expect(throws: (any Error).self) { try inspected.find(text: "Claude Usage") }
     }
 
