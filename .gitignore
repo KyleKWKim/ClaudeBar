@@ -1,0 +1,10 @@
+.superpowers/
+.build/
+.swiftpm/
+*.xcodeproj/
+xcuserdata/
+.DS_Store
+settings.local.json
+.vscode/*
+memory/
+
